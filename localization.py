@@ -70,7 +70,7 @@ class localization(Node):
                         0,
                         0,
                         0])        
-            
+            # created Q, R and P matrices from lab 3
             Q=0.6*np.eye(6)
             R=0.15*np.eye(4)
             P=np.eye(6)

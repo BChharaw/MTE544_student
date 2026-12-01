@@ -42,9 +42,9 @@ class decision_maker(Node):
         
         publishing_period=1/rate
 
-        self.reachThreshold=0.05
-
-        self.localizer=localization(rawSensors)
+        self.reachThreshold=0.05 # Using the 5cm goal threshold
+        # First tried kalman filter but through lab tests found rawSensors had less drift
+        self.localizer=localization(rawSensors) 
 
 
         
@@ -52,7 +52,7 @@ class decision_maker(Node):
             self.controller=controller(klp=0.2, klv=0.5, kap=0.8, kav=0.6)      
             self.planner=planner(POINT_PLANNER)
 
-        
+        # added the gains from lab2 and passed in heuristic
         elif motion_type==TRAJECTORY_PLANNER:
             self.controller=trajectoryController(klp=0.8, klv=0.3, kap=2.2, kav=0.6)
             self.planner=planner(TRAJECTORY_PLANNER, heuristic=heuristic)

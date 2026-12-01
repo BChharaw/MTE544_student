@@ -61,8 +61,7 @@ def heuristic(position, goal, method=EUCLIDEAN):
         # h_M(n) = dx + dy
         return dx + dy
 
-    # Default: h_E(n) = sqrt(dx^2 + dy^2), the straight-line distance.
-    # It never over-estimates the real cost, so the A* path stays optimal.
+    # Default the straight-line distance
     return sqrt(dx ** 2 + dy ** 2)
 
 
@@ -114,9 +113,6 @@ def search(maze, start, end, heuristic_method=EUCLIDEAN):
     max_iterations = (len(maze) // 2) ** 10
 
    
-    # Neighbour offsets [d_row, d_col] -> 8-point connectivity.
-    # The first 4 entries alone give 4-point connectivity; the last 4 add the
-    # diagonal moves.
     
     move = [[-1, 0],   # go up
             [0, -1],   # go left
@@ -154,7 +150,7 @@ def search(maze, start, end, heuristic_method=EUCLIDEAN):
         # Every time any node is referred from yet_to_visit list, counter of limit operation incremented
         outer_iterations += 1
 
-        # Take the "best" node in the open set O (yet_to_visit_dict): the one
+        # Take the "best" node in the open set O: the one
         # with the lowest f = g + h
         current_node = None
         current_fscore = None
@@ -207,7 +203,7 @@ def search(maze, start, end, heuristic_method=EUCLIDEAN):
 
         for child in children:
 
-            # Already in the closed set C -> its best cost is final, skip it
+            # Already in the closed set C, skip it
             if visited_dict.get(child.position, False):
                 continue
 

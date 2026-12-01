@@ -30,7 +30,7 @@ class planner:
     def initTrajectoryPlanner(self):
 
 
-        # A sigma of 0.4 m marks cells within ~0.27 m of an obstacle as walls (cost > 0.8), giving the robot clearance.
+        # through lots of testing in lab laser_sig of 0.55 was found to be the best
         self.m_utilites=mapManipulator(laser_sig=0.55)
             
         self.costMap=self.m_utilites.make_likelihood_field()
@@ -47,20 +47,20 @@ class planner:
         startPose=self.m_utilites.position_2_cell(startPoseCart)
         endPose=self.m_utilites.position_2_cell(endPoseCart)
         
-        # Run A* on the cost map to get the path as a list of cells.
+        # Run search on the cost map to get the path
         path = search(self.costMap, startPose, endPose, self.heuristic)
-
+        # added check if no path is found
         if path is None:
             print("no path found")
             return None
 
-        # Convert every cell on the path back into cartesian [x, y] coordinates.
+        # Convert every cell on the path back into cartesian
         Path = list(map(self.m_utilites.cell_2_position, path))
-
+        # save the path
         np.savetxt(f"path_{self.heuristic}_{self.pathCount}.csv", Path, delimiter=",", header="x,y", comments="")
         self.pathCount+=1
 
-        # Return the path as a list of [x, y] waypoints.
+        # Return the path as a list
         return [list(point) for point in Path]
 
 
